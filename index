@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Review - Quality Control Technician</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 40px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004080;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .controls input {
+      padding: 10px 15px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 250px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    thead {
+      background: #004080;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      user-select: none;
+      position: relative;
+    }
+
+    th.sort-asc::after {
+      content: "▲";
+      position: absolute;
+      right: 10px;
+      font-size: 12px;
+    }
+
+    th.sort-desc::after {
+      content: "▼";
+      position: absolute;
+      right: 10px;
+      font-size: 12px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: #f1f7ff;
+    }
+
+    td {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .score {
+      font-weight: bold;
+      color: #0066cc;
+    }
+
+    .review {
+      font-style: italic;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tbody tr {
+        margin-bottom: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        padding: 10px;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #004080;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Performance Review – Quality Control Technician</h2>
+
+  <div class="controls">
+    <input type="text" id="searchBox" placeholder="Search employees...">
+  </div>
+
+  <table id="reviewTable">
+    <thead>
+      <tr>
+        <th data-column="first">First Name</th>
+        <th data-column="last">Last Name</th>
+        <th data-column="score">Performance Score</th>
+        <th data-column="review">Performance Review</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="First Name">Olivia</td>
+        <td data-label="Last Name">Carter</td>
+        <td data-label="Performance Score" class="score">91</td>
+        <td data-label="Performance Review" class="review">
+          Shows strong analytical skills and a keen eye for detail.<br>
+          Consistently identifies issues early and communicates effectively with production teams.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Ethan</td>
+        <td data-label="Last Name">White</td>
+        <td data-label="Performance Score" class="score">85</td>
+        <td data-label="Performance Review" class="review">
+          Reliable and steady performer. Often goes above expectations when workloads are high.<br>
+          Could benefit from improving documentation practices.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Chloe</td>
+        <td data-label="Last Name">Anderson</td>
+        <td data-label="Performance Score" class="score">77</td>
+        <td data-label="Performance Review" class="review">
+          Has good potential but sometimes struggles with consistency.<br>
+          Needs to focus on meeting deadlines and reducing minor errors in reporting.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Liam</td>
+        <td data-label="Last Name">Bennett</td>
+        <td data-label="Performance Score" class="score">94</td>
+        <td data-label="Performance Review" class="review">
+          Outstanding technical knowledge and leadership qualities.<br>
+          Takes initiative in solving quality concerns and is a role model for peers.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Sophia</td>
+        <td data-label="Last Name">Martinez</td>
+        <td data-label="Performance Score" class="score">82</td>
+        <td data-label="Performance Review" class="review">
+          Dependable and hardworking, with strong teamwork skills.<br>
+          Would improve further by taking more ownership of individual projects.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Noah</td>
+        <td data-label="Last Name">Hughes</td>
+        <td data-label="Performance Score" class="score">88</td>
+        <td data-label="Performance Review" class="review">
+          Performs well under pressure and adapts to sudden changes in priorities.<br>
+          A valuable team member, but should improve communication in cross-functional meetings.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Ava</td>
+        <td data-label="Last Name">Mitchell</td>
+        <td data-label="Performance Score" class="score">79</td>
+        <td data-label="Performance Review" class="review">
+          Shows dedication to learning and continuous improvement.<br>
+          Still needs closer attention to compliance procedures and quality documentation.
+        </td>
+      </tr>
+      <tr>
+        <td data-label="First Name">Daniel</td>
+        <td data-label="Last Name">King</td>
+        <td data-label="Performance Score" class="score">96</td>
+        <td data-label="Performance Review" class="review">
+          Exceptional performer. Balances precision with speed.<br>
+          Ensures accuracy across all reports and often mentors new hires to help them get up to speed quickly.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    // Filter function
+    document.getElementById("searchBox").addEventListener("keyup", function () {
+      const filter = this.value.toLowerCase();
+      const rows = document.querySelectorAll("#reviewTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+      });
+    });
+
+    // Sort function
+    const headers = document.querySelectorAll("#reviewTable th");
+    headers.forEach((header, index) => {
+      header.addEventListener("click", () => {
+        const table = header.closest("table");
+        const tbody = table.querySelector("tbody");
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+        const isAsc = header.classList.contains("sort-asc");
+
+        // Remove sort classes from others
+        headers.forEach(h => h.classList.remove("sort-asc", "sort-desc"));
+
+        // Add appropriate class
+        header.classList.toggle("sort-asc", !isAsc);
+        header.classList.toggle("sort-desc", isAsc);
+
+        // Sort rows
+        rows.sort((a, b) => {
+          const aText = a.cells[index].innerText.trim();
+          const bText = b.cells[index].innerText.trim();
+
+          if (!isNaN(aText) && !isNaN(bText)) {
+            return isAsc ? bText - aText : aText - bText; // numeric sort
+          }
+          return isAsc
+            ? bText.localeCompare(aText)
+            : aText.localeCompare(bText);
+        });
+
+        // Append sorted rows
+        rows.forEach(row => tbody.appendChild(row));
+      });
+    });
+  </script>
+
+</body>
+</html>
